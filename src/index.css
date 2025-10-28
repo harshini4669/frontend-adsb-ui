@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+}
+
+/* Adding custom aviation-themed animations and styles */
+@keyframes flight-move {
+  0%,
+  100% {
+    transform: translateX(-20px) translateY(5px) rotate(-5deg);
+  }
+  50% {
+    transform: translateX(20px) translateY(-5px) rotate(5deg);
+  }
+}
+
+@keyframes flight-path {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+  }
+}
+
+.flight-loader {
+  animation: flight-move 2s ease-in-out infinite;
+}
+
+.message-enter {
+  animation: fade-in-up 0.3s ease-out;
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.glass-effect {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Adding styles for animated plane icons on map */
+.plane-icon {
+  background: transparent !important;
+  border: none !important;
+  transition: all 0.05s linear;
+}
+
+.plane-icon div {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Ensuring Leaflet controls are visible and styled */
+.leaflet-control-zoom {
+  border: 2px solid #667eea !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.leaflet-control-zoom a {
+  background: white !important;
+  color: #667eea !important;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #667eea !important;
+  color: white !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.leaflet-popup-tip {
+  background: white !important;
+}
